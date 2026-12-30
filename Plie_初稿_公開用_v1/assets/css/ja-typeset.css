@@ -1,0 +1,31 @@
+/* ==========================================================================
+   日本語の文字組み（ja-typeset スキル）
+   ja-typeset.js が長めの文章に .u-typeset をつけ、行幅を1文字単位にそろえる。
+   両端揃え・最終行は左揃え・禁則処理は厳しめ（strict）。改行は画面幅に合わせて自然に。
+   ========================================================================== */
+.u-typeset {
+  text-align: justify;
+  text-justify: inter-character;
+  text-align-last: left;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 見出し・中央揃えの文・ボタンなどは両端揃えにせず、2行になるとき行の長さをそろえる
+   （最後の行に「に。」などが残らない）。古いブラウザでは無視されるだけ */
+:is(h1, h2, h3, h4, h5, h6, figcaption, button), .u-balance { text-wrap: balance; }
+
+/* 長文モード（[data-compose]）：段落の行幅は JS が決める。JS が動かない時の予備 */
+@supports (width: round(down, 100%, 1em)) {
+  [data-compose] p { width: round(down, 100%, 1em); }
+}
+
+/* 短い文（2〜3行）と見出し：単語の途中で改行しない（JS が文節の切れ目に <wbr> を入れる） */
+.u-phrase { text-align: left; }
+.u-phrase, .u-phrase-h { word-break: keep-all; line-break: strict; overflow-wrap: anywhere; }
+/* ::before で付けた番号などが縦に割れないように */
+:is(.u-typeset, .u-phrase)::before { white-space: nowrap; text-align-last: auto; }
+
+/* v71：本文。文字の間はそのまま、左右の端をそろえる */
+.u-fill{text-align:justify;text-justify:inter-character;text-align-last:left;text-wrap:wrap!important;word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
