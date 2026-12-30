@@ -2588,3 +2588,7 @@ body .fcl__b{margin-bottom:24px!important}
   .mpop{width:min(100%,440px);max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain}
 }
 @media (max-width:960px) and (max-height:760px){.mpop{padding:14px 24px 18px;gap:14px}.mpop nav a{padding:9px 0}}
+
+/* ===== v74 ===== */
+/* 幅の狭いパソコンで、上のメニューの「採用情報」が切れないように */
+@media (min-width:961px){.hd2{width:max-content;max-width:calc(100vw - 32px)}}
